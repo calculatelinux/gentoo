@@ -2242,7 +2242,6 @@ dev-libs/libxlsxwriter:openssl - Use dev-libs/openssl for MD5 digest
 dev-libs/libxmlb:stemmer - Enable language stemming support
 dev-libs/libxslt:debugger - Build into the library callbacks and associated API for debugging XML processing.
 dev-libs/libzia:ftdi - Enable support for FTDI USB chips
-dev-libs/libzip:mbedtls - Use net-libs/mbedtls as TLS provider
 dev-libs/libzip:tools - Install binary tools to compare, modify and merge zip files
 dev-libs/link-grammar:aspell - Adds support for app-text/aspell spell checker
 dev-libs/link-grammar:hunspell - Adds support for app-text/hunspell spell checker
@@ -2349,6 +2348,7 @@ dev-libs/sexpp:cli - Build sexp console application
 dev-libs/simdjson:all-impls - Enable all implementations rather than only one
 dev-libs/simdjson:nan - Allow parsing of NaN and Infinity JSON values
 dev-libs/simdjson:tools - Build and install extra command line tools
+dev-libs/simdjson:trailing-commas - Allow a comma before the closing bracket of an array or object
 dev-libs/softhsm:gost - Enable gost algorithm
 dev-libs/softhsm:migration-tool - Build db migration tool
 dev-libs/sord:tools - Build command line utilities
@@ -2519,8 +2519,6 @@ dev-python/pandas:full-support - Pull all packages to give pandas full support
 dev-python/peewee:native-extensions - Compiles native C extension for more complete SQLite3 support.
 dev-python/pillow:imagequant - Build with Image Quantization Library support
 dev-python/pillow:raqm - Support setting text direction, language or font features. Requires media-libs/raqm.
-dev-python/pivy:quarter - Use media-libs/quarter for GUI bindings
-dev-python/pivy:soqt - Use media-libs/SoQt for GUI bindings
 dev-python/pyarrow:parquet - Enables read/write parquet data format
 dev-python/pyglet:image - Enable support for image formats other than PNG and BMP
 dev-python/pymongo:native-extensions - Compiles native C extensions
@@ -3736,6 +3734,7 @@ kde-frameworks/sonnet:designer - Build plugins for dev-qt/qttools[designer]
 kde-frameworks/sonnet:hunspell - Enable the app-text/hunspell spell-checking backend
 kde-frameworks/sonnet:qml - Enable QML/QtQuick support via dev-qt/qtdeclarative
 kde-misc/kdeconnect:X - Enable remote input mousepad/shareinputdevices plugins relying on X11 libs
+kde-misc/kdeconnect:digitizer - Enable plugin that allows to use devices as pressure-sensitive drawing tablets
 kde-misc/kdeconnect:pulseaudio - Enable system volume control plugin using media-libs/libpulse
 kde-misc/kdeconnect:telephony - Enable telephony plugin using kde-frameworks/modemmanager-qt
 kde-misc/kio-gdrive:share - Enable support for a share menu using kde-frameworks/purpose
@@ -7488,6 +7487,7 @@ sci-libs/dlib:cuda - Enable support for CUDA for Deep Neural Networks (cuDNN) on
 sci-libs/dlib:mkl - Enable support for Intel FFT sci-libs/mkl
 sci-libs/dlib:python - Enable support for Python API bindings
 sci-libs/dmlc-core:s3 - Support for the Amazon Simple Storage Service
+sci-libs/fftw:threads - Add a simple interface to parallel transforms for SMP systems
 sci-libs/fftw:zbus - Adds support for ZBus cycle-counter of mips
 sci-libs/flann:octave - Add bindings for sci-mathematics/octave
 sci-libs/flexiblas:blis - Support sci-libs/blis provider
@@ -7507,7 +7507,6 @@ sci-libs/gdal:geos - Add support for geometry engine (sci-libs/geos)
 sci-libs/gdal:gml - Enable support for dev-libs/xerces-c C++ API
 sci-libs/gdal:libaec - Enable support Adaptive Entropy Coding with sci-libs/libaec
 sci-libs/gdal:libdeflate - Use app-arch/libdeflate for faster compression and decompression
-sci-libs/gdal:mongodb - Enable support for MongoDBV3 driver with dev-db/mongodb
 sci-libs/gdal:muparser - Enable support for C++ VRT expressions with dev-cpp/muParser
 sci-libs/gdal:parquet - Enables read/write parquet data format (dev-libs/apache-arrow)
 sci-libs/gdal:qhull - Enable support for linear interpolation of gdal_grid with media-libs/qhull
