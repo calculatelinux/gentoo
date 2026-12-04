@@ -13,7 +13,7 @@ DESCRIPTION="KDE Plasma workspace"
 
 LICENSE="GPL-2" # TODO: CHECK
 SLOT="6"
-KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm64 ~ppc64 ~riscv ~x86"
 IUSE="appstream +fontconfig flatpak +ksysguard networkmanager +policykit
 screencast +semantic-desktop systemd telemetry +wallpaper-metadata +X"
 
@@ -167,6 +167,10 @@ PATCHES=(
 	"${FILESDIR}/${P}-qtbase-6.12.1.patch" # in 6.8; KDE-bug 526210, bug 987226
 	"${FILESDIR}/${P}-devicenotifier-crash.patch" # in 6.7.7; KDE-bug 526537
 )
+
+pkg_setup() {
+	ecm_mergeorder_bug967008 qtspeech
+}
 
 src_prepare() {
 	ecm_src_prepare

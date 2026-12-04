@@ -10,7 +10,7 @@ S=${WORKDIR}
 
 LICENSE="metapackage"
 SLOT="2.0"
-KEYWORDS="~amd64 ~arm ~arm64 ~riscv ~x86"
+KEYWORDS="amd64 ~arm ~arm64 ~riscv ~x86"
 
 IUSE="cups +gnome-shell"
 
@@ -39,7 +39,7 @@ RDEPEND="
 
 	|| (
 		>=gui-apps/gnome-console-49.2
-		>=x11-terms/ptyxis-49.3
+		>=gui-terms/ptyxis-49.3
 		>=x11-terms/gnome-terminal-3.56
 	)
 "

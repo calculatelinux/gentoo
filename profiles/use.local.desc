@@ -779,10 +779,10 @@ app-emulation/wine-vanilla:samba - Pull in net-fs/samba with winbind for NTLM au
 app-emulation/wine-vanilla:sdl - Enable gamepad support using media-libs/libsdl2
 app-emulation/wine-vanilla:wow64 - Enable the "new" wow64 mode that allows running 32bit applications without 32bit ELF multilib by mapping to 64bit calls. Generally works well with wine-11.0 or newer, but may or may not have a small perforamce impact or other issues. If USE=mingw is set, still need the default abi_x86_32 set on dev-util/mingw64-toolchain but that can be done even with /no-multilib/ profiles. This can also be enabled on arm64 to allow running x86 applications via binary translation.
 app-emulation/winetricks:rar - Pull in app-arch/unrar for extraction of rar-compressed game files
-app-emulation/xe-guest-utilities:xenstore - Use xenstore binaries bundled by Citrix instead of building app-emulation/xen-tools
+app-emulation/xe-guest-utilities:xenstore - Install the bundled xenstore command line client (xenstore-read, xenstore-write, ...) instead of using the one from app-emulation/xen-tools
 app-emulation/xen:boot-symlinks - Symlink xen.gz variants in /boot, disable on fat filesystems
 app-emulation/xen:flask - Enable the Flask XSM module from NSA
-app-emulation/xen:uefi - Adds UEFI boot support, requires LDFLAG -melf_x86_64 for amd64
+app-emulation/xen:uefi - Build and install xen.efi for direct UEFI boot
 app-emulation/xen-tools:api - Build the C libxenapi bindings
 app-emulation/xen-tools:flask - Enable the Flask XSM module from NSA
 app-emulation/xen-tools:hvm - Enable support for hardware based virtualization (VT-x,AMD-v)
@@ -916,7 +916,6 @@ app-misc/ebusd:contrib - Compile and install additional user contribued plugins.
 app-misc/ebusd:knx - Enable support for connecting to KNX.
 app-misc/ebusd:mqtt - Enable support for connecting to MQTT.
 app-misc/fastfetch:chafa - Enables text/graphics renderer with media-gfx/chafa
-app-misc/fastfetch:ddcutil - Use app-misc/ddcutil to query monitor settings
 app-misc/fastfetch:drm - Enables support for X.org's x11-libs/libdrm
 app-misc/fastfetch:efl - Enables Enlightenment support using dev-libs/efl
 app-misc/fastfetch:elf - Use libelf to extract strings from binaries
@@ -3508,8 +3507,6 @@ gnustep-base/gnustep-base:libdispatch - Dispatch blocks via dev-libs/libdispatch
 gnustep-base/gnustep-make:libobjc2 - Enables use of the GNUstep Objective-C runtime (gnustep-base/libobjc2) with non-fragile ABI and llvm-core/clang compiler
 gnustep-base/gnustep-make:native-exceptions - Enables use of the native Objective-C exception support (@try/@catch/@finally) built-in objective-c exceptions with compilers that support it
 gnustep-base/libobjc2:libdispatch - Build against the blocks runtime in dev-libs/libdispatch
-gui-apps/foot:grapheme-clustering - Enable grapheme clustering support
-gui-apps/foot:utempter - Enable utmp support via sys-libs/libutempter
 gui-apps/grim:jpeg - Enable JPEG support.
 gui-apps/gtkgreet:layershell - Enable layer shell support
 gui-apps/kanshi:varlink - Enable remote control with varlink
@@ -3577,6 +3574,9 @@ gui-libs/wlroots:session - Enable session support (is required for DRM and libin
 gui-libs/wlroots:x11-backend - Enable support for handling input/output devices through x11-libs/libxcb
 gui-libs/wlroots:xcb-errors - Better error reporting when using xwayland
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind
+gui-terms/foot:grapheme-clustering - Enable grapheme clustering support
+gui-terms/foot:utempter - Enable utmp support via sys-libs/libutempter
+gui-terms/ghostty-terminfo:symlink - Install symlink for a "ghostty" terminfo entry
 gui-wm/gamescope:libei - Enable emulated input using dev-libs/libei
 gui-wm/gamescope:pipewire - Enable screen capture via PipeWire
 gui-wm/gamescope:wsi-layer - Enable the WSI layer (required for HDR)
@@ -3932,7 +3932,6 @@ lxqt-base/lxqt-panel:tray - Build tray plugin
 lxqt-base/lxqt-panel:volume - Build volume plugin
 lxqt-base/lxqt-panel:worldclock - Build worldclock plugin
 mail-client/aerc:notmuch - Enable support for net-mail/notmuch
-mail-client/alot:doc - Install user manual and API documentation
 mail-client/alpine:chappa - enhance Alpine by applying Eduardo Chappa's patches
 mail-client/alpine:onlyalpine - installs only the alpine binary, so it does not collied with pico and/or pine
 mail-client/alpine:passfile - Adds support for caching passwords into a file between sessions
@@ -5157,7 +5156,6 @@ media-tv/kodi:udev - Use udev rules to handle devices' permissions and hotplug s
 media-tv/kodi:udf - Enable UDF support. Required for playing blurays.
 media-tv/kodi:webserver - Enable internal webserver
 media-tv/kodi:xslt - Enable metadata XSLT scrapers support with dev-libs/libxslt
-media-tv/linuxtv-dvb-apps:alevt - Build videotext decoder
 media-tv/mythtv:alsa - Allows MythTV to directly output sound to ALSA devices
 media-tv/mythtv:asi - Support for DVEO ASI recorder
 media-tv/mythtv:autostart - Use a custom autostart configuration
@@ -5865,7 +5863,6 @@ net-dns/knot:xdp - Enable eXpress Data Path
 net-dns/knot-resolver:dnstap - Build dnstap binary logging module
 net-dns/knot-resolver:kresc - Build (experimental) command-line client
 net-dns/knot-resolver:legacy - Install legacy files only and run kresd directly as in 5.x
-net-dns/knot-resolver:manager - Manager is a user-friendly interface and a component handling rolling restarts, config update logic and more
 net-dns/knot-resolver:nghttp2 - DNS-over-HTTPS support
 net-dns/knot-resolver:quic - DNS-over-QUIC support
 net-dns/knot-resolver:xdp - Enable eXpress Data Path
@@ -6054,6 +6051,7 @@ net-im/dino:omemo - Enable OMEMO encryption plugin
 net-im/dino:rtp - Enable Audio/Video calls over XMPP using RTP
 net-im/ejabberd:captcha - Support for CAPTCHA Forms (XEP-158) on registration
 net-im/ejabberd:full-xml - Use XML features in XMPP stream (ex: CDATA), requires XML compliant clients
+net-im/ejabberd:lua - Enable Lua support via dev-erlang/luerl, used to import data from Prosody
 net-im/ejabberd:mssql - Enable Microsoft SQL Server support (via ODBC) for data storage
 net-im/ejabberd:mysql - Enable MySQL support for data storage
 net-im/ejabberd:odbc - Enable ODBC support to access data storage
@@ -6111,11 +6109,6 @@ net-irc/anope:tre - Use dev-libs/tre for regular expressions
 net-irc/atheme-services:cracklib - Enable nickserv/cracklib module for enforcing strong account passwords
 net-irc/atheme-services:largenet - Enable support/tweaks for large networks
 net-irc/atheme-services:perl - Install a perl module which wraps around the services' XML-RPC interface
-net-irc/hexchat:libcanberra - Enable sound event support using media-libs/libcanberra
-net-irc/hexchat:plugin-checksum - Build Checksum plugin (needs plugins)
-net-irc/hexchat:plugin-fishlim - Build FiSHLiM plugin (needs plugins )
-net-irc/hexchat:plugin-sysinfo - Build SysInfo plugin (needs plugins)
-net-irc/hexchat:theme-manager - Build the theme manager (mono)
 net-irc/inspircd:argon2 - Enable Argon2 hashes in modules
 net-irc/inspircd:gnutls - Enable TLS support
 net-irc/inspircd:log-json - Enable logging via JSON
@@ -6305,6 +6298,7 @@ net-libs/nodejs:corepack - Enable the experimental corepack package management t
 net-libs/nodejs:inspector - Enable V8 inspector
 net-libs/nodejs:npm - Enable NPM package manager
 net-libs/nodejs:pax-kernel - Enable building under a PaX enabled kernel
+net-libs/nodejs:quic - Enable support for QUIC (RFC 9000); a UDP-based protocol intended to replace TCP
 net-libs/nodejs:snapshot - Enable snapshot creation for faster startup
 net-libs/nodejs:system-icu - Use system dev-libs/icu instead of the bundled version
 net-libs/nodejs:system-ssl - Use system OpenSSL instead of the bundled one
@@ -6731,13 +6725,6 @@ net-misc/openssh:ldns - Use LDNS for DNSSEC/SSHFP validation.
 net-misc/openssh:livecd - Enable root password logins for live-cd environment.
 net-misc/openssh:security-key - Include builtin U2F/FIDO support
 net-misc/openssh:ssl - Enable additional crypto algorithms via OpenSSL
-net-misc/openssh-contrib:X509 - Adds support for X.509 certificate authentication
-net-misc/openssh-contrib:hpn - Enable high performance ssh
-net-misc/openssh-contrib:ldns - Use LDNS for DNSSEC/SSHFP validation.
-net-misc/openssh-contrib:livecd - Enable root password logins for live-cd environment.
-net-misc/openssh-contrib:security-key - Include builtin U2F/FIDO support
-net-misc/openssh-contrib:ssl - Enable additional crypto algorithms via OpenSSL
-net-misc/openssh-contrib:xmss - Enable XMSS post-quantum authentication algorithm
 net-misc/openssh-legacy:ldns - Use LDNS for DNSSEC/SSHFP validation.
 net-misc/openssh-legacy:legacy-ciphers - Enable support for deprecated, soon-to-be-dropped DSA keys. See https://marc.info/?l=openssh-unix-dev>m=170494903207436>w=2.
 net-misc/openssh-legacy:livecd - Enable root password logins for live-cd environment.
@@ -8913,8 +8900,6 @@ www-client/netsurf:svgtiny - Use media-libs/libsvgtiny instead of gnome-base/lib
 www-client/netsurf:truetype - Use media-libs/freetype for text in the framebuffer frontend
 www-client/opera:ffmpeg-chromium - Use Chromium FFmpeg fork (media-video/ffmpeg-chromium) rather than mainline FFmpeg (media-video/ffmpeg)
 www-client/opera:proprietary-codecs - Enable codecs for patent-encumbered audio and video formats.
-www-client/opera-beta:ffmpeg-chromium - Use Chromium FFmpeg fork (media-video/ffmpeg-chromium) rather than mainline FFmpeg (media-video/ffmpeg)
-www-client/opera-beta:proprietary-codecs - Enable codecs for patent-encumbered audio and video formats.
 www-client/opera-developer:ffmpeg-chromium - Use Chromium FFmpeg fork (media-video/ffmpeg-chromium) rather than mainline FFmpeg (media-video/ffmpeg)
 www-client/opera-developer:proprietary-codecs - Enable codecs for patent-encumbered audio and video formats.
 www-client/opera-gx:ffmpeg-chromium - Use Chromium FFmpeg fork (media-video/ffmpeg-chromium) rather than mainline FFmpeg (media-video/ffmpeg)
@@ -9205,7 +9190,6 @@ x11-plugins/pidgin-sipe:voice - Enable experimental voice/video support
 x11-plugins/vicious:contrib - Install extra widgets, some for less common hardware, some contributed by Vicious users.
 x11-plugins/wmbattery:apm - Add APM (Advanced Power Management) support
 x11-plugins/wmudmount:gcr - Enable support for secure memory with app-crypt/gcr
-x11-terms/ghostty-terminfo:symlink - Install symlink for a "ghostty" terminfo entry
 x11-terms/gnome-terminal:gnome-shell - Integrate with gnome-base/gnome-shell search
 x11-terms/gnome-terminal:nautilus - Build gnome-base/nautilus extension
 x11-terms/mlterm:brltty - Enable support for app-accessibility/brltty

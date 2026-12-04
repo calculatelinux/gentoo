@@ -12,7 +12,7 @@ if [[ ${PV} == 9999 ]]; then
 	EGIT_REPO_URI="https://github.com/mpv-player/mpv.git"
 else
 	SRC_URI="https://github.com/mpv-player/mpv/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
+	KEYWORDS="amd64 ~arm arm64 ~loong ~ppc ppc64 ~riscv x86"
 fi
 
 DESCRIPTION="Media player for the command line"
@@ -144,6 +144,8 @@ pkg_setup() {
 }
 
 src_configure() {
+	use elibc_musl && use dvd && append-lfs-flags #987799
+
 	if use !debug; then
 		if use test; then
 			einfo "Skipping -DNDEBUG due to USE=test"
