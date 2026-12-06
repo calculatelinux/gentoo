@@ -57,6 +57,10 @@ MULTILIB_WRAPPED_HEADERS=(
 	/usr/include/libunwind-x86_64.h
 )
 
+PATCHES=(
+	"${FILESDIR}"/${P}-check-namespace-absolute-syms.patch
+)
+
 multilib_src_configure() {
 	local emesonargs=(
 		# cxx_exceptions: always enable it, headers provide the interface
@@ -79,4 +83,10 @@ multilib_src_configure() {
 	)
 
 	meson_src_configure
+}
+
+multilib_src_test() {
+	# libabigail ABI tests aren't relevant for us downstream, we already
+	# do that ourselves with iwdevtools in a way that works better for us.
+	meson_src_test --no-suite abi
 }

@@ -24,7 +24,7 @@ else
 	#SRC_URI="https://github.com/kismetwireless/kismet/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 	#S="${WORKDIR}/${PN}-${COMMIT}"
 
-	KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~x86"
+	KEYWORDS="~amd64 arm ~arm64 ~ppc ~x86"
 fi
 
 DESCRIPTION="IEEE 802.11 wireless LAN sniffer"
@@ -104,6 +104,10 @@ QA_PREBUILT="
 	usr/share/kismet/firmware/morse/mm8108b2-rl.bin
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-wch-needs-libusb.patch
+)
+
 src_prepare() {
 	rm -r boost || die
 	rm -r fmt || die
@@ -112,8 +116,8 @@ src_prepare() {
 
 	if [ "${PV}" = "9999" ]; then
 		sed -i -e 's#-Wno-dangling-reference##g' configure.ac || die
-		eautoreconf
 	fi
+	eautoreconf
 }
 
 src_configure() {

@@ -22,7 +22,7 @@ SRC_URI="
 
 LICENSE="LGPL-3"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~x64-macos"
+KEYWORDS="~alpha amd64 ~arm arm64 ~hppa ~ppc ppc64 ~riscv ~s390 ~sparc x86 ~x64-macos"
 IUSE="+native-extensions"
 
 DEPEND="
@@ -51,6 +51,11 @@ BDEPEND="
 
 EPYTEST_PLUGINS=( anyio )
 distutils_enable_tests pytest
+
+PATCHES=(
+	# https://github.com/psycopg/psycopg/commit/7325cab1e2582b2b667efb6697272b46e2c723f9
+	"${FILESDIR}"/${P}-32bit-test.patch
+)
 
 python_compile() {
 	# Python code + ctypes backend
