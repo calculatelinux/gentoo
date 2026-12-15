@@ -17,7 +17,7 @@ HOMEPAGE="
 
 LICENSE="GPL-2+"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ~hppa ~ppc ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="amd64 ~arm arm64 ~hppa ~ppc ppc64 ~riscv ~s390 ~sparc x86"
 
 DEPEND="
 	dev-db/mysql-connector-c:0=
@@ -35,6 +35,11 @@ EPYTEST_PLUGINS=()
 distutils_enable_sphinx doc \
 	dev-python/sphinx-rtd-theme
 distutils_enable_tests pytest
+
+EPYTEST_DESELECT=(
+	# racy, fetch_row may finish before the lock is observed
+	tests/test_connection.py::test_result_concurrent_use_raises
+)
 
 src_test() {
 	rm -r src || die
@@ -64,9 +69,9 @@ src_test() {
 		--skip-networking \
 		--datadir="${datadir}" >& "${log}" &
 
-	local i timeout=10
+	local i timeout=30
 	einfo "Waiting for MySQL to start for up to ${timeout} seconds ..."
-	for i in seq 1 ${timeout}; do
+	for (( i = 0; i < timeout; i++ )); do
 		[[ -S "${socket}" ]] && break
 		sleep 1
 	done

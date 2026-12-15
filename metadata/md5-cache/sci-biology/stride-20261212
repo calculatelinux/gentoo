@@ -1,0 +1,12 @@
+DEFINED_PHASES=configure install
+DESCRIPTION=Protein secondary structure assignment from atomic coordinates
+EAPI=9
+HOMEPAGE=https://gitlab.com/pachoramos/stride
+INHERIT=toolchain-funcs
+KEYWORDS=amd64 ~ppc ~x86
+LICENSE=STRIDE
+RESTRICT=mirror bindist
+SLOT=0
+SRC_URI=https://gitlab.com/pachoramos/stride/-/archive/20261212/stride-20261212.tar.bz2
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=d458cd7805e7af147464399b4fd5e7a1

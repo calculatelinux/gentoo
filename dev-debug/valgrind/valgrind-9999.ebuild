@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -116,6 +116,7 @@ src_prepare() {
 
 src_configure() {
 	local myconf=(
+		--with-gdbinit-dir="${EPREFIX}"/etc/gdbinit.d
 		--with-gdbscripts-dir="${EPREFIX}"/usr/share/gdb/auto-load
 	)
 
@@ -145,15 +146,15 @@ src_configure() {
 	filter-lto
 
 	if use amd64 || use ppc64; then
-		! has_multilib_profile && myconf+=("--enable-only64bit")
+		! has_multilib_profile && myconf+=( --enable-only64bit )
 	fi
 
 	# Force bitness on darwin, bug #306467
-	use x64-macos && myconf+=("--enable-only64bit")
+	use x64-macos && myconf+=( --enable-only64bit )
 
 	# Don't use mpicc unless the user asked for it (bug #258832)
 	if ! use mpi; then
-		myconf+=("--without-mpicc")
+		myconf+=( --without-mpicc )
 	fi
 
 	econf "${myconf[@]}"

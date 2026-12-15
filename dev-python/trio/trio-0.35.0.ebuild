@@ -20,7 +20,7 @@ SRC_URI="
 
 LICENSE="|| ( Apache-2.0 MIT )"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 
 RDEPEND="
 	>=dev-python/attrs-23.2.0[${PYTHON_USEDEP}]
@@ -38,7 +38,7 @@ BDEPEND="
 	)
 "
 
-EPYTEST_PLUGINS=( "${PN}" )
+EPYTEST_PLUGINS=()
 # xdist causes import errors
 distutils_enable_tests pytest
 # Bug https://bugs.gentoo.org/916756

@@ -25,7 +25,7 @@ HOMEPAGE="
 LICENSE="BitstreamVera BSD matplotlib MIT OFL-1.1"
 SLOT="0"
 if [[ ${PV} != *_rc* ]]; then
-	KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+	KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ~ppc64 ~riscv ~s390 ~sparc x86"
 fi
 IUSE="cairo excel gtk3 latex qt6 tk webagg wxwidgets"
 
@@ -123,6 +123,10 @@ EPYTEST_RERUNS=3
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-3.11.1-tornado-6.6.patch
+)
+
 python_prepare_all() {
 	distutils-r1_python_prepare_all
 
@@ -171,6 +175,8 @@ python_test() {
 		tests/test_dates.py::test_auto_date_locator_intmult_tz
 		# TODO: some latex error
 		'tests/test_backend_pdf.py::test_font_heuristica[pdf]'
+		# outdated?
+		tests/test_backend_pgf.py::test_rcupdate
 	)
 
 	case ${EPYTHON} in

@@ -8,7 +8,7 @@ PLOCALES="de es fr nl pt ro sv"
 inherit autotools flag-o-matic multilib-minimal plocale
 
 DESCRIPTION="A fake root environment by means of LD_PRELOAD and SysV IPC (or TCP) trickery"
-HOMEPAGE="https://packages.qa.debian.org/f/fakeroot.html"
+HOMEPAGE="https://tracker.debian.org/pkg/fakeroot"
 SRC_URI="mirror://debian/pool/main/${PN:0:1}/${PN}/${P/-/_}.orig.tar.xz"
 
 LICENSE="GPL-3"
@@ -63,9 +63,9 @@ multilib_src_configure() {
 multilib_src_compile() {
 	local enabled_locales=$(plocale_get_locales)
 
-	if use nls && [[ -n ${enabled_locales} ]] ; then
+	if multilib_is_native_abi && use nls && [[ -n ${enabled_locales} ]] ; then
 		# Create translated man pages
-		pushd doc >/dev/null || die
+		pushd "${S}"/doc >/dev/null || die
 		po4a -v -k 0 --variable "srcdir=${S}/doc/" po4a/po4a.cfg || die
 		popd >/dev/null || die
 	fi

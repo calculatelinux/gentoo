@@ -16,7 +16,7 @@ S="${WORKDIR}/${P}-src"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~ppc64"
+KEYWORDS="amd64 arm64 ppc64"
 
 BDEPEND="verify-sig? ( sec-keys/openpgp-keys-apache-commons )"
 
@@ -32,6 +32,8 @@ DEPEND="
 "
 
 RDEPEND=">=virtual/jre-1.8:*"
+
+PATCHES=( "${FILESDIR}"/commons-codec-1.23.0-fixDigestUtilsTest.patch )
 
 JAVA_INTERMEDIATE_JAR_NAME="org.apache.${PN/-/.}"
 JAVA_MODULE_INFO_OUT="src/main"

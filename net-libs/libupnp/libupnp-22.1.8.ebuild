@@ -14,7 +14,7 @@ S="${WORKDIR}/${MY_PN}-release-${PV}"
 
 LICENSE="BSD"
 SLOT="0/22"
-KEYWORDS="~alpha amd64 ~arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
 IUSE="blocking-tcp debug doc +reuseaddr samples +ssl static-libs"
 
 RDEPEND="ssl? ( dev-libs/openssl:0= )"
@@ -35,6 +35,18 @@ src_configure() {
 	)
 
 	cmake_src_configure
+}
+
+src_test() {
+	local CMAKE_SKIP_TESTS=()
+	if use arm; then
+		CMAKE_SKIP_TESTS+=(
+			# backtrace() returns no frames without unwind tables
+			test-upnp-threadpool-overflow
+		)
+	fi
+
+	cmake_src_test
 }
 
 src_install() {

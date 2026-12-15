@@ -274,7 +274,6 @@ get_distribution_components() {
 			llvm-bcanalyzer
 			llvm-bitcode-strip
 			llvm-c-test
-			llvm-calc-occupancy
 			llvm-cas
 			llvm-cat
 			llvm-cfi-verify
@@ -354,6 +353,10 @@ get_distribution_components() {
 
 			# python modules
 			opt-viewer
+		)
+
+		use llvm_targets_AMDGPU && out+=(
+			llvm-calc-occupancy
 		)
 
 		if llvm_are_manpages_built; then

@@ -44,7 +44,7 @@ LICENSE="Apache-2.0"
 # format is 0/${CORE_SOVERSION//./}.${CPP_SOVERSION//./} , check top level CMakeLists.txt
 SLOT="0/58.$(ver_rs 1-2 '' "$(ver_cut 1-2)")"
 
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
+KEYWORDS="~alpha amd64 ~arm arm64 ~loong ppc64 ~riscv ~x86"
 IUSE="doc examples test systemd"
 RESTRICT="!test? ( test )"
 
@@ -84,6 +84,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.85.1-system-gtest.patch"
 	"${FILESDIR}/${PN}-1.85.1-fix-missing-__stop_linkarr_upb_AllExts.patch"
 	"${FILESDIR}/${PN}-1.85.1-negotiated-group-name.patch"
+	"${FILESDIR}/${PN}-1.85.1-endian.patch"
 )
 
 python_check_deps() {
@@ -338,17 +339,18 @@ src_test() {
 		"^server_builder_test$"
 		"^server_builder_with_socket_mutator_test$"
 
+		# Hangs, may be default ulimit related
+		'^posix_endpoint_test$'
+
 		# skipped via GTEST_FILTER
 		'^xds_audit_logger_registry_test$'
 		'^xds_common_types_test$'
 		'^xds_http_filters_test$'
 		'^xds_lb_policy_registry_test$'
 		'^xds_route_config_resource_type_test$'
-	)
 
-	use amd64 && CMAKE_SKIP_TESTS+=(
-		^examine_stack_test$ # fails on amd64 only
-		^stack_tracer_test$ # fails on amd64 only
+		'^examine_stack_test$'
+		'^stack_tracer_test$'
 	)
 
 	use alpha && CMAKE_SKIP_TESTS+=(

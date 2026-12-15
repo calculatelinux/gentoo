@@ -24,7 +24,7 @@ LICENSE="MIT"
 # Dependent crate licenses
 LICENSE+=" Apache-2.0 BSD ISC MIT MPL-2.0 openssl Unicode-3.0 ZLIB"
 SLOT="0"
-KEYWORDS="amd64 arm64 ~x86"
+KEYWORDS="amd64 arm64 x86"
 
 IUSE="test"
 RESTRICT="!test? ( test )"
@@ -36,7 +36,10 @@ BDEPEND="
 	test? ( ${PYTHON_DEPS} )
 "
 
-PATCHES=( "${FILESDIR}"/${P}-BUILD_DIR.patch )
+PATCHES=(
+	"${FILESDIR}"/${P}-BUILD_DIR.patch
+	"${FILESDIR}"/${PN}-3.6.0-32bit-time_t.patch
+)
 
 pkg_setup() {
 	rust_pkg_setup

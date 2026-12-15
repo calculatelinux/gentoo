@@ -408,6 +408,7 @@ app-crypt/gnupg:wks-server - Install the wks-server
 app-crypt/gnupg-pkcs11-scd:proxy - Build the gnupg-pkcs11-scd-prox
 app-crypt/gpgme:common-lisp - Install common-lisp files
 app-crypt/hashcat:brain - Enable the hashcat brain
+app-crypt/hashcat:rar - Build the bundled non-free unRAR, which hash-mode 23800 (RAR3-p) needs before version 8.0
 app-crypt/heimdal:hdb-ldap - Adds support for LDAP as a database backend
 app-crypt/heimdal:lmdb - Add support for using dev-db/lmdb for lookup tables
 app-crypt/heimdal:otp - Adds support for one-time passwords
@@ -1022,6 +1023,7 @@ app-misc/ola:ftdi - Support FTDI devices
 app-misc/ola:http - Enable built-in Web UI
 app-misc/ola:rdm-tests - Install RDM responder tests
 app-misc/openrgb:hotplug - Use dev-libs/hidapi-hotplug instead of dev-libs/hidapi.
+app-misc/opentmux:kitty - Enable Kitty graphics support
 app-misc/opentmux:sixel - Enable sixel support
 app-misc/opentmux:utempter - Include libutempter support
 app-misc/pax-utils:python - Install a more powerful/faster version of lddtree
@@ -1038,7 +1040,6 @@ app-misc/screen:utempter - Enable support for sys-libs/libutempter
 app-misc/sphinx:id64 - use 64-bit document and word IDs
 app-misc/sphinx:mariadb - Add mariadb database support
 app-misc/sphinx:stemmer - Enable language stemming support
-app-misc/task:sync - Enable "task sync" support
 app-misc/tinysparql:localsearch - Install the app-misc/localsearch package for actual data mining support for tinysparql
 app-misc/tinysparql:stemmer - Add word stemming via dev-libs/snowball-stemmer.
 app-misc/tmux:sixel - Enable sixel support
@@ -1531,7 +1532,6 @@ dev-debug/drgn:debuginfod - Enable debuginfod support.
 dev-debug/drgn:json - Use dev-libs/json-c for app-emulation/qemu debugging over the QEMU Machine Protocol (QMP).
 dev-debug/drgn:lzma - Support XZ-compressed debug information (MiniDebugInfo).
 dev-debug/dtrace:test-install - Install the testsuite for manual use. It is not suitable for automatic execution within the ebuild because it requires root privileges. BTF must be available for the running kernel at build-time with this flag.
-dev-debug/gdb:babeltrace - Enable dev-util/babeltrace support
 dev-debug/gdb:cet - Enable Intel Control-flow Enforcement Technology.
 dev-debug/gdb:debuginfod - Enable debuginfod support via dev-libs/elfutils libdebuginfod
 dev-debug/gdb:lzma - Support lzma compression in ELF debug info
@@ -3680,6 +3680,7 @@ kde-apps/kmail:activities - Enable Plasma Activities support via kde-plasma/plas
 kde-apps/konqueror:activities - Enable kactivities support
 kde-apps/konsole:ssh - Enable net-libs/libsshsupport for resolving user SSH configuration
 kde-apps/korganizer:activities - Enable Plasma Activities support via kde-plasma/plasma-activities
+kde-apps/krdc:spice - Enable Spice protocol support via net-misc/spice-gtk
 kde-apps/krdc:ssh - Enable VNC/RDP SSH tunnel support via net-libs/libssh
 kde-apps/ksystemlog:kdesu - Run as root using kdesu from kde-plasma/kde-cli-tools
 kde-apps/ktouch:X - Enable support for X11 Keyboard Layout Detection
@@ -3698,6 +3699,7 @@ kde-apps/okular:crypt - Enable support for password-encrypted documents via kde-
 kde-apps/okular:epub - Enable E-Book support via app-text/ebook-tools
 kde-apps/okular:markdown - Enable Markdown support via app-text/discount
 kde-apps/okular:mobi - Enable mobipocket support via kde-apps/kdegraphics-mobipocket
+kde-apps/okular:multimedia - Enable multimedia support via dev-qt/qtmultimedia
 kde-apps/okular:share - Enable support for a share menu using kde-frameworks/purpose
 kde-apps/parley:webengine - Build browser integration for the editor, requires dev-qt/qtwebengine
 kde-apps/pimcommon:activities - Enable Plasma Activities support via kde-plasma/plasma-activities
@@ -5857,6 +5859,7 @@ net-dns/knot:dnstap - Include support for the dnstap binary log format (http://d
 net-dns/knot:doh - Enable DNS over HTTP (DoH) using libnghttp2
 net-dns/knot:fastparser - Use a zone file parser that is faster, but requires more memory and CPU time to compile
 net-dns/knot:pkcs11 - Add support for PKCS#11
+net-dns/knot:post-quantum - Add post-quantum DNSSEC support (currently ML-DSA-44)
 net-dns/knot:prometheus - A Prometheus exporter for server and query statistics.
 net-dns/knot:quic - Enable the DNS over QUIC (DoQ) module using libngtcp2
 net-dns/knot:redis - Enable database zone backend using Redis
@@ -5898,6 +5901,10 @@ net-dns/pdns-recursor:dns-over-tls - Enable support for DNS over TLS
 net-dns/pdns-recursor:dnstap - Enable support for dnstap
 net-dns/pdns-recursor:sodium - Use dev-libs/libsodium for cryptography
 net-dns/pdnsd:urandom - Linux-only: use /dev/urandom (pseudo-random number generation) instead of the default use of random() PRNG.
+net-dns/pihole:cron - Installs cron job
+net-dns/pihole-ftl:conntrack - Build with dnsmasq conntrack support (net-libs/libnetfilter_conntrack)
+net-dns/pihole-ftl:dbus - Build with dnsmasq DBus support (sys-apps/dbus)
+net-dns/pihole-ftl:nftables - Build with dnsmasq nftset support (net-firewall/nftables)
 net-dns/rbldnsd:ipv6 - Support listening on ipv6 addresses and ipv6 database entries.
 net-dns/resolvconf-symlink:symlink - Actually replace /etc/resolv.conf with a symlink. Without this flag, the ebuild is a no-op.
 net-dns/unbound:dnscrypt - Enable DNSCrypt support
@@ -5954,7 +5961,6 @@ net-fs/netatalk:shadow - Add shadow support
 net-fs/netatalk:ssl - Use dev-libs/openssl to provide DHX User Access Modules. These are not used with most recent versions of OS X and can be kept disabled without risks.
 net-fs/netatalk:tracker - Add support for spotlight like tracker
 net-fs/nfs-utils:junction - Enable NFS junction support in nfsref
-net-fs/nfs-utils:ldap - Add ldap support
 net-fs/nfs-utils:libmount - Link mount.nfs with libmount
 net-fs/nfs-utils:nfsdctl - Build 'nfsdctl' utility to control nfsd.
 net-fs/nfs-utils:nfsv3 - Enable support for NFSv2 and NFSv3
@@ -6045,11 +6051,13 @@ net-im/bitlbee:plugins - Enable support for plugins
 net-im/bitlbee:purple - Use libpurple instead of the built-in IM protocol support
 net-im/bitlbee:twitter - Enable Twitter protocol support
 net-im/coturn:mongodb - Enable support for the mongodb database
+net-im/coturn:prometheus - Expose TURN server metrics in Prometheus format via net-libs/libmicrohttpd
 net-im/coturn:redis - Enable support for the redis database
-net-im/dino:gpg - Enable OpenPGP encryption plugin
+net-im/dino:gpg - Enable OpenPGP encryption
 net-im/dino:http - Enable HTTP file upload plugin
 net-im/dino:notification-sound - notification sounds plugin
-net-im/dino:omemo - Enable OMEMO encryption plugin
+net-im/dino:omemo - Enable OMEMO encryption
+net-im/dino:openssl - Use dev-libs/openssl instead of net-libs/gnutls as crypto backend
 net-im/dino:rtp - Enable Audio/Video calls over XMPP using RTP
 net-im/ejabberd:captcha - Support for CAPTCHA Forms (XEP-158) on registration
 net-im/ejabberd:full-xml - Use XML features in XMPP stream (ex: CDATA), requires XML compliant clients
@@ -6555,7 +6563,9 @@ net-misc/freerdp:camera - Enable camera support
 net-misc/freerdp:client - Build client binaries
 net-misc/freerdp:fuse - Clipboard with FUSE file copy support
 net-misc/freerdp:openh264 - Enable H.264 support using media-libs/openh264
+net-misc/freerdp:remoteguard - Enable Authentication redirection Virtual Channel Extension
 net-misc/freerdp:server - Build server binaries
+net-misc/freerdp:webauthn - Enable WebAuthn Virtual Channel Extension
 net-misc/freerdp:winpr-tools - Build WinPR helper binaries
 net-misc/frr:fpm - Enable Forwarding Plane Manager support
 net-misc/frr:grpc - Enable gRPC plugin
@@ -6827,6 +6837,8 @@ net-misc/sunshine:svt-av1 - Enable software AV1 encoding via media-libs/svt-av1
 net-misc/sunshine:trayicon - Enable system tray icon
 net-misc/sunshine:x264 - Enable software H.264 encoding via media-libs/x264
 net-misc/sunshine:x265 - Enable software HEVC encoding via media-libs/x265
+net-misc/taskchampion-sync-server:postgres - Build the PostgreSQL storage backend (connects to a dev-db/postgresql server)
+net-misc/taskchampion-sync-server:sqlite - Build the SQLite storage backend (dev-db/sqlite)
 net-misc/tigervnc:dri3 - Build with DRI3 support
 net-misc/tigervnc:drm - Build with DRM support
 net-misc/tigervnc:java - Build TigerVNC Java viewer
@@ -8172,7 +8184,6 @@ sys-apps/superdiag:usb - Install all files, which are needed for an installation
 sys-apps/systemd:audit - Enable support for sys-process/audit
 sys-apps/systemd:boot - Enable EFI boot manager and stub loader
 sys-apps/systemd:bpf - Enable BPF support for sandboxing and firewalling.
-sys-apps/systemd:cgroup-hybrid - Default to hybrid (legacy) cgroup hierarchy instead of unified (modern).
 sys-apps/systemd:cryptsetup - Enable cryptsetup tools (includes unit generator for crypttab)
 sys-apps/systemd:curl - Enable libcurl (required by several features)
 sys-apps/systemd:dns-over-tls - Enable DNS-over-TLS support
@@ -8180,7 +8191,6 @@ sys-apps/systemd:elfutils - Enable coredump stacktraces in the journal
 sys-apps/systemd:fido2 - Enable FIDO2 support
 sys-apps/systemd:gcrypt - Enable use of dev-libs/libgcrypt for various features
 sys-apps/systemd:homed - Enable portable home directories
-sys-apps/systemd:http - Enable embedded HTTP server in journald
 sys-apps/systemd:imds - Enable IMDS (Instance Metadata Service)
 sys-apps/systemd:importd - Enable import daemon
 sys-apps/systemd:kernel-install - Enable kernel-install
@@ -8935,6 +8945,10 @@ www-client/w3m:lynxkeymap - If you prefer Lynx-like key binding
 www-misc/litmus:libproxy - Support for automatic proxy configuration management through net-libs/libproxy.
 www-misc/litmus:libxml2 - Use dev-libs/libxml2 to parse XML
 www-misc/litmus:pkcs11 - Support for PKCS #11 through PaKChoiS (dev-libs/pakchois).
+www-nginx/ngx-cache-purge:http-fastcgi - Support purging FastCGI cache
+www-nginx/ngx-cache-purge:http-proxy - Support purging proxy cache
+www-nginx/ngx-cache-purge:http-scgi - Support purging SCGI cache
+www-nginx/ngx-cache-purge:http-uwsgi - Support purging uWSGI cache
 www-nginx/ngx-set-misc:hmac - Enable support for generating HMAC digests using dev-libs/openssl
 www-nginx/njs:tools - Build the command-line utility njs
 www-plugins/lightspark:gles3-only - Use GLES 3.0 (OpenGL for Embedded Systems) or later instead of full OpenGL
@@ -9322,6 +9336,9 @@ xfce-base/xfce4-meta:mpd - Install the media-sound/xfmpc MPD client.
 xfce-base/xfce4-meta:remote-fs - Install the x11-misc/gigolo frontend to manage remote filesystem connections.
 xfce-base/xfce4-meta:search - Install the dev-util/catfish search tool frontend.
 xfce-base/xfce4-panel:dbusmenu - Enable dev-libs/libdbusmenu integration (in status notifier plugin)
+xfce-base/xfce4-polkit:kde - Use kde-plasma/polkit-kde-agent agent (default: gnome-extra/polkit-gnome)
+xfce-base/xfce4-polkit:lxde - Use lxde-base/lxsession polkit agent (default: gnome-extra/polkit-gnome)
+xfce-base/xfce4-polkit:lxqt - Use lxqt-base/lxqt-policykit agent (default: gnome-extra/polkit-gnome)
 xfce-base/xfce4-power-manager:panel-plugin - Build the power management plugin for the XFCE panel
 xfce-base/xfce4-settings:libcanberra - Enable sound event support using media-libs/libcanberra
 xfce-base/xfce4-settings:xklavier - Enable keyboard layout selection support using x11-libs/libxklavier

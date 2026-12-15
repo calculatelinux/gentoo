@@ -1,0 +1,15 @@
+BDEPEND=virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install postinst prepare test
+DEPEND=media-libs/alsa-lib media-libs/libsdl2 media-libs/libglvnd media-libs/openal x11-libs/gtk+:3 x11-libs/wxGTK:3.2-gtk3=[tiff,X] experimental? ( media-libs/freetype ) networking? ( net-libs/libpcap net-libs/libslirp )
+DESCRIPTION=A PC emulator that specializes in running old operating systems and software
+EAPI=8
+HOMEPAGE=https://github.com/sarah-walker-pcem/pcem/
+INHERIT=cmake desktop flag-o-matic wxwidgets
+IUSE=experimental networking plugins wayland
+KEYWORDS=~amd64
+LICENSE=GPL-2+
+RDEPEND=media-libs/alsa-lib media-libs/libsdl2 media-libs/libglvnd media-libs/openal x11-libs/gtk+:3 x11-libs/wxGTK:3.2-gtk3=[tiff,X] experimental? ( media-libs/freetype ) networking? ( net-libs/libpcap net-libs/libslirp )
+SLOT=0
+SRC_URI=https://github.com/sarah-walker-pcem/pcem/archive/c4c6c9cf84f3460ccaefa60433d175ce2eb82036.tar.gz -> pcem-17_p20261212.tar.gz
+_eclasses_=cmake	3530055400d05e64deaba3042af30af6	desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	wxwidgets	c48bf68858bd3c27c272ff034eb1e14d	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
+_md5_=2e80a01ab1e26484ce86eb3e614c840e

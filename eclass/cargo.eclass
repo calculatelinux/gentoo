@@ -839,8 +839,12 @@ cargo_src_compile() {
 # In some cases workspaces need an alternative --path parameter.
 # Defaults to '--path ./' if no path is specified.
 # '--path ./somedir' can be passed directly to cargo_src_install.
+#
+# Banned starting EAPI 9.
 cargo_src_install() {
 	debug-print-function ${FUNCNAME} "$@"
+
+	[[ ${EAPI} = 8 ]] || die "cargo.eclass: src_install no longer provided since EAPI 9"
 
 	_cargo_check_initialized
 
@@ -872,27 +876,30 @@ cargo_src_test() {
 		die "CARGO_SKIP_TESTS must be declared as an array"
 	fi
 
-	skip=( ${CARGO_SKIP_TESTS[@]/#/--skip } )
+	local skip=( "${CARGO_SKIP_TESTS[@]/#/--skip=}" )
 
 	# The skip args must be passed to the test harness, after a '--' on
 	# the command line of cargo test.
 	# To avoid breakage if the caller of cargo_src_test also passes '--',
 	# we split the caller args and group the skip args together with the
 	# caller args.
-	local args=( $@ )
+	local args=( "$@" )
 
-	sep="${#args}"
+	local i sep="${#args[@]}"
 	for i in "${!args[@]}"; do
-		[[ "${args[i]}" == "--" ]] && sep="$i";
+		if [[ ${args[i]} == -- ]]; then
+			sep=${i}
+			break
+		fi
 	done
 
-	cargo_test_args=( ${args[@]:0:sep} )
-	test_harness_args=( -- ${skip[@]} ${args[@]:sep} )
+	local cargo_test_args=( "${args[@]:0:sep}" )
+	local test_harness_args=( -- "${skip[@]}" "${args[@]:sep+1}" )
 
 	set -- "${CARGO}" test $(usex debug "" --release) \
 		${ECARGO_ARGS[@]} \
-		${cargo_test_args[@]} \
-		${test_harness_args[@]}
+		"${cargo_test_args[@]}" \
+		"${test_harness_args[@]}"
 	einfo "${@}"
 	cargo_env "${@}" || die "cargo test failed"
 }

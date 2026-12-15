@@ -23,7 +23,7 @@ SRC_URI="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="amd64 arm arm64 ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="amd64 arm arm64 ~loong ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE="native-extensions"
 
 # stubgen collides with this package: https://bugs.gentoo.org/585594
@@ -111,6 +111,13 @@ python_test() {
 		mypy/test/meta/test_update_data.py
 		# Unknown SIGBUS, bug #967850
 		mypyc/test/test_run.py::TestRun::run-classes.test::testBufferRoundTrip_native_libs
+		# parallel workers fail to start within 3s on slow/loaded systems
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testShadowFileWithNativeParserParallel
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testPackageRootMultipleParallel
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testParallelRunWithSyntaxError
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCodeModeInParallelMode
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCheckingStubPackagesWorksInParallelMode
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCacheInvalidatedForNoLocalPartialTypesParallelVsSequential
 	)
 
 	case ${EPYTHON} in

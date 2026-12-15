@@ -18,7 +18,7 @@ else
 		verify-sig? ( https://github.com/kovidgoyal/kitty/releases/download/v${PV}/${P}.tar.xz.sig )
 	"
 	VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/kovidgoyal.gpg
-	KEYWORDS="~amd64 ~arm64 ~riscv ~x86"
+	KEYWORDS="amd64 arm64 ~riscv x86"
 fi
 
 DESCRIPTION="Fast, feature-rich, GPU-based terminal"
@@ -128,8 +128,9 @@ src_prepare() {
 	local skiptests=(
 		# needs cgroups and may not work right with portage sandbox
 		kitty_tests/child.py
-		# broken with nspawn defaults, skip for convenience (bug #954176)
-		kitty_tests/crypto.py
+		# broken with nspawn defaults, delete for convenience for now
+		kitty_tests/crypto.py #954176
+		kitty_tests/remote_control.py #988566
 		# depends on crypto.py (TODO?: the growing list may make it difficult
 		# to keep removing crypto.py and may need to look at alternatives)
 		kitty_tests/file_transmission.py

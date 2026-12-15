@@ -20,6 +20,9 @@ else
 
 	MY_PV="$(ver_rs 3 '-')"
 	MY_P="ImageMagick-${MY_PV}"
+	# We may want to change to GitHub in future, but the tarballs are
+	# different (and automatically signed, not manually):
+	# https://github.com/ImageMagick/ImageMagick/issues/9120
 	SRC_URI="
 		mirror://imagemagick/${MY_P}.tar.xz
 		verify-sig? ( mirror://imagemagick/${MY_P}.tar.xz.asc )
@@ -133,6 +136,10 @@ src_prepare() {
 }
 
 src_configure() {
+	# https://github.com/ImageMagick/ImageMagick/issues/9194
+	append-cflags -ffp-contract=off
+	append-cxxflags -ffp-contract=off
+
 	local depth=16
 	use q8 && depth=8
 	use q32 && depth=32
@@ -211,15 +218,15 @@ src_test() {
 	# last. With this, it will look at the one in ${S}/config, the system
 	# one if it exists, then our generous one for tests.
 	local -x XDG_CONFIG_HOME="${T}"
-	local -x MAGICK_HOME="${T}"/ImageMagick
-	local -x MAGICK_CONFIGURE_PATH="${T}"/ImageMagick
+	local -x MAGICK_HOME="${XDG_CONFIG_HOME}/ImageMagick"
 
 	sed -i -e '/MAGICK_CONFIGURE_PATH/d' magick.sh common.shi || die
 
-	mkdir "${XDG_CONFIG_HOME}"/ImageMagick || die
+	mkdir "${MAGICK_HOME}" || die
 	mv "${S}"/config/policy.xml{,.bak} || die
 	cp "${S}"/config/policy{-open,}.xml || die
-	cp "${FILESDIR}"/policy.test.xml "${XDG_CONFIG_HOME}"/ImageMagick/policy.xml || die
+	cp "${FILESDIR}"/policy.test.xml "${MAGICK_HOME}/policy.xml" || die
+	cp "${S}/config"/{colors,delegates,english,thresholds}.xml "${MAGICK_HOME}"/ || die
 
 	local ret=0
 	(

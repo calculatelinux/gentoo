@@ -1,6 +1,14 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# David Seifert <soap@gentoo.org> (2026-12-11)
+# dev-python/scipy is not marked stable here
+dev-cpp/benchmark tools
+
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
+# Dependencies are not keyworded here
+xfce-base/xfce4-polkit kde lxqt
+
 # Ionen Wolkens <ionen@gentoo.org> (2026-10-23)
 # Makes use of non-portable atomics broken on ppc32 (bug #981875).
 app-text/mdbook serve
