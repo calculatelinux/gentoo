@@ -124,12 +124,6 @@ sec-keys/openpgp-keys-apache-xmlgraphics-fop
 # Removal on 2026-12-19.
 dev-java/bcmail
 
-# Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-11-16)
-# Unused sec-keys.
-# Removal on 2026-12-16.
-sec-keys/openpgp-keys-sjaranowski
-sec-keys/apache-tomcat-jakartaee-migration
-
 # Jonas Stein <jstein@gentoo.org> (2026-11-14)
 # Removal on 2026-12-14.  Bug #986570.
 x11-themes/gentoo-artwork
@@ -170,14 +164,6 @@ net-misc/mikutter
 # Breaks one of its major reverse dependencies, so mask for now as nothing
 # needs a newer version yet (bug #984580).
 >=app-text/podofo-1
-
-# Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-10-08)
-# Blocks removal of vulnerable old slot of dev-java/commons-lang:3.6
-# Nothing depends on it.
-# HOMEPAGE is unresponsive.
-# SRC_URI is hosted in a devspace which does no longer exist.
-# Removal on 2026-11-08.  Bug #938231.
-dev-lang/tuprolog
 
 # Jaco Kroon <jkroon@gentoo.org> (2026-10-06)
 # Unmaintained, abandoned by maintainer.
@@ -434,14 +420,20 @@ dev-cpp/eigen:3/5.0
 >=xfce-base/exo-4.21
 >=xfce-base/garcon-4.21
 >=xfce-base/libxfce4ui-4.21
+>=xfce-base/libxfce4windowing-4.21
 >=xfce-base/thunar-4.21
+>=xfce-base/thunar-volman-4.21
 >=xfce-base/tumbler-4.21
 >=xfce-base/xfce4-appfinder-4.21
+=xfce-base/xfce4-meta-4.22_pre*
 >=xfce-base/xfce4-panel-4.21
 >=xfce-base/xfce4-power-manager-4.21
 >=xfce-base/xfce4-session-4.21
 >=xfce-base/xfce4-settings-4.21
 >=xfce-base/xfconf-4.21
+>=xfce-base/xfwl4-4.21
+>=xfce-base/xfwm4-4.21
+>=xfce-extra/xfdashboard-1.89.0
 
 # John Helmert III <ajak@gentoo.org> (2025-03-02)
 # Doesn't seem to cleanly load, see:
