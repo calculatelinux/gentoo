@@ -14,7 +14,7 @@ S=${WORKDIR}/z3-${P}
 
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
-KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
+KEYWORDS="amd64 arm arm64 ~loong ~mips ~ppc ppc64 ~riscv ~sparc x86"
 IUSE="doc examples gmp isabelle java python"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
@@ -31,6 +31,11 @@ BDEPEND="
 "
 
 CMAKE_BUILD_TYPE=RelWithDebInfo
+
+PATCHES=(
+	# https://github.com/Z3Prover/z3/pull/12137
+	"${FILESDIR}"/${PN}-5.4.1-big-endian.patch
+)
 
 src_prepare() {
 	cmake_src_prepare

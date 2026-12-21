@@ -1,9 +1,17 @@
 # Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Matthew Turnbull <sparky@bluefang-logic.com> (2026-12-13)
+# gui-libs/gtk4-layer-shell is not keyworded here
+gnome-extra/cinnamon wayland
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
 # Dependencies are not keyworded here
 xfce-base/xfce4-polkit kde lxde lxqt
+
+# Holger Hoffstätte <holger@applied-asynchrony.com> (2026-12-04)
+# dev-libs/cpuinfo is not available everywhere
+>=net-analyzer/wireshark-5.0.0 cpuinfo
 
 # Mike Gilbert <floppym@gentoo.org> (2026-11-07)
 # dev-ruby/asciidoctor is not keyworded.

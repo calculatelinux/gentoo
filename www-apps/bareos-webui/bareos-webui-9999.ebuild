@@ -27,6 +27,10 @@ HOMEPAGE="https://www.bareos.org/"
 LICENSE="AGPL-3"
 RESTRICT="mirror"
 
+PATCHES=(
+	"${FILESDIR}/${PN}-cmake-minimum-required.patch"
+)
+
 RDEPEND="${DEPEND}
 	dev-lang/php[bzip2,ctype,curl,fileinfo,filter,fpm,gd,iconv,intl,mhash,nls,pdo,postgres,session,simplexml,ssl,xml,xmlreader,xmlwriter,zip]
 	virtual/httpd-php
@@ -43,7 +47,6 @@ src_prepare() {
 	sed -i "s/@BAREOS_FULL_VERSION@/${PV}/g" version.php.in || die
 
 	cmake_src_prepare
-	default
 }
 
 src_configure() {
@@ -75,18 +78,18 @@ src_install() {
 	insinto /etc/"${PN}"
 	doins install/{configuration,directors}.ini
 
-	insinto "${MY_HTDOCSDIR#"${EPREFIX}"}"
+	insinto "${MY_HTDOCSDIR#${EPREFIX}}"
 	doins -r .
 
-	webapp_configfile "${MY_HTDOCSDIR#"${EPREFIX}"}"/config/application.config.php
-	webapp_configfile "${MY_HTDOCSDIR#"${EPREFIX}"}"/config/autoload/global.php
+	webapp_configfile "${MY_HTDOCSDIR#${EPREFIX}}"/config/application.config.php
+	webapp_configfile "${MY_HTDOCSDIR#${EPREFIX}}"/config/autoload/global.php
 
-	keepdir "${MY_HTDOCSDIR#"${EPREFIX}"}"/data
-	webapp_serverowned "${MY_HTDOCSDIR#"${EPREFIX}"}"/data
+	keepdir "${MY_HTDOCSDIR#${EPREFIX}}"/data
+	webapp_serverowned "${MY_HTDOCSDIR#${EPREFIX}}"/data
 
 	# cleanup
-	find  "${D}/${MY_HTDOCSDIR#"${EPREFIX}"}" -name "*.in" -delete
-	rm -rf "${D}/${MY_HTDOCSDIR#"${EPREFIX}"}"/{CMakeLists.txt,install,cmake,phpunit.xml,scripts,doc,tests}
+	find  "${D}/${MY_HTDOCSDIR#${EPREFIX}}" -name "*.in" -delete
+	rm -rf "${D}/${MY_HTDOCSDIR#${EPREFIX}}"/{CMakeLists.txt,install,cmake,phpunit.xml,scripts,doc,tests}
 
 	webapp_postinst_txt en "${FILESDIR}"/postinstall-en.txt
 

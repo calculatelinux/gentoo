@@ -19,7 +19,7 @@ LICENSE="PHP-3.01
 	unicode? ( BSD-2 LGPL-2.1 )"
 
 SLOT="$(ver_cut 1-2)"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~x64-macos"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ~ppc64 ~riscv ~s390 ~sparc x86 ~x64-macos"
 
 # We can build the following SAPIs in the given order
 SAPIS="embed cli cgi fpm apache2 phpdbg"
@@ -296,6 +296,10 @@ src_prepare() {
 
 	# fixed upstream but not backported
 	rm ext/soap/tests/bugs/bug62900.phpt || die
+
+	# fixed upstream but not backported; can fail
+	# due to kernel config.
+	rm ext/pcntl/tests/pcntl_unshare_0[123].phpt || die
 
 	eautoconf --force
 }

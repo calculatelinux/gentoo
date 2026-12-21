@@ -18,7 +18,7 @@ HOMEPAGE="
 
 LICENSE="MPL-2.0"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE="big-endian"
 
 # Check QPDF_MIN_VERSION in pyproject.toml on bumps, as well as
@@ -38,10 +38,13 @@ BDEPEND="
 	>=dev-python/setuptools-scm-7.0.5[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/attrs-20.2.0[${PYTHON_USEDEP}]
+		>=dev-python/fonttools-4.40[${PYTHON_USEDEP}]
+		>=dev-python/jsonschema-4.18[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
 		>=dev-python/pillow-5.0.0[${PYTHON_USEDEP},jpeg,lcms,tiff]
 		>=dev-python/psutil-5.9[${PYTHON_USEDEP}]
 		>=dev-python/python-dateutil-2.8.1[${PYTHON_USEDEP}]
+		dev-python/referencing[${PYTHON_USEDEP}]
 		!big-endian? (
 			>=dev-python/python-xmp-toolkit-2.0.1[${PYTHON_USEDEP}]
 		)

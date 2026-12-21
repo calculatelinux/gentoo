@@ -22,7 +22,7 @@ SRC_URI="
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~x86"
+KEYWORDS="~alpha amd64 ~arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~x86"
 IUSE="sasl"
 
 DEPEND="
@@ -46,8 +46,7 @@ distutils_enable_tests pytest
 export PYLIBMC_DIR=.
 
 src_test() {
-	# new slop tests don't respect MEMCACHED_PORT, so need to be 11211
-	local -x MEMCACHED_PORT=11211
+	local -x MEMCACHED_PORT=11219
 	memcached -d -p "${MEMCACHED_PORT}" -u nobody -l localhost \
 		-P "${T}/m.pid" || die
 	distutils-r1_src_test

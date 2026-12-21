@@ -23,7 +23,7 @@ SRC_URI="
 
 LICENSE="BSD-2 MIT Unlicense"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~arm64-macos ~x64-macos ~x64-solaris"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~arm64-macos ~x64-macos ~x64-solaris"
 
 DEPEND="
 	dev-libs/gmp:=
@@ -43,6 +43,9 @@ distutils_enable_tests pytest
 CMAKE_USE_DIR=${S}/src/test
 
 src_prepare() {
+	# https://github.com/Legrandin/pycryptodome/pull/1013
+	eapply "${FILESDIR}"/${PN}-4.5.0-endianness.patch
+
 	cmake_src_prepare
 	distutils-r1_src_prepare
 
@@ -81,6 +84,4 @@ src_test() {
 python_test() {
 	local -x PYTHONPATH=${S}/test_vectors:${PYTHONPATH}
 	epytest --pyargs Crypto
-
-	# TODO: run cmake tests from src/test?
 }

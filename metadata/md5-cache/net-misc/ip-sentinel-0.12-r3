@@ -1,0 +1,10 @@
+DEFINED_PHASES=config install postinst prepare
+DESCRIPTION=Prevent unauthorized usage of IP addresses
+EAPI=9
+HOMEPAGE=https://www.nongnu.org/ip-sentinel/
+KEYWORDS=x86
+LICENSE=GPL-2
+RDEPEND=acct-group/ipsentinel acct-user/ipsentinel
+SLOT=0
+SRC_URI=https://savannah.nongnu.org/download/ip-sentinel/ip-sentinel-0.12.tar.bz2
+_md5_=71640d5f22664c8d4a0a2e5b4a2037c1

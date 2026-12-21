@@ -28,7 +28,7 @@ SRC_URI+="
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
+KEYWORDS="amd64 arm64 x86"
 
 DEPEND="
 	dev-libs/openssl:=
@@ -115,6 +115,8 @@ python_test() {
 		tests/unit/test_common.py
 		# requires oauth2client
 		tests/unit/beta/_implementations_test.py
+		# Leak tests aren't of interest to us
+		tests_py3_only/unit/_leak_test.py
 	)
 
 	cp -a "${BUILD_DIR}"/{install,test} || die

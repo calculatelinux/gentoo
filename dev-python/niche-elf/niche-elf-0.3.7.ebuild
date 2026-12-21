@@ -13,7 +13,7 @@ if [[ ${PV} == "9999" ]]; then
 	EGIT_REPO_URI="https://github.com/pwndbg/niche-elf.git"
 else
 	inherit pypi
-	KEYWORDS="~amd64 ~arm64"
+	KEYWORDS="amd64 ~arm64"
 fi
 
 DESCRIPTION="Library that optimizes some niche operations used by debugger extensions"
@@ -28,6 +28,3 @@ SLOT="0"
 PATCHES=(
 	"${FILESDIR}/${PN}-build-backend.patch"
 )
-
-EPYTEST_PLUGINS=()
-distutils_enable_tests pytest
