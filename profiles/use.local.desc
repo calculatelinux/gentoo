@@ -507,8 +507,6 @@ app-editors/emacs:xwidgets - Enable use of GTK widgets in Emacs buffers (require
 app-editors/enter-tex:latexmk - Install dev-tex/latexmk (used by default for the build tools)
 app-editors/fe:sendmail - Send mail after editor abend
 app-editors/featherpad:X - Link application against X11 libraries which adds support for virtual desktop awareness and tab DND
-app-editors/gedit-plugins:charmap - Insert special characters just by clicking on them
-app-editors/gedit-plugins:terminal - Embed a terminal in the bottom pane
 app-editors/gnome-text-editor:editorconfig - Use EditorConfig for file settings
 app-editors/gvim:crypt - Use dev-libs/libsodium for crypto support
 app-editors/gvim:cscope - Enable cscope interface
@@ -2025,7 +2023,6 @@ dev-libs/apache-arrow:re2 - Build with support for regular expressions using the
 dev-libs/appstream:apt - Enables Debians APT support
 dev-libs/appstream:compose - Enable appstream compose
 dev-libs/appstream-glib:fonts - Enable fonts support for appstream-builder.
-dev-libs/appstream-glib:stemmer - Add word stemming via dev-libs/snowball-stemmer.
 dev-libs/apr:old-kernel - Enable compatibility with older kernels
 dev-libs/apr:urandom - Use /dev/urandom instead of /dev/random
 dev-libs/apr-util:nss - Install apr_crypto_nss module
@@ -3941,7 +3938,6 @@ mail-client/alpine:chappa - enhance Alpine by applying Eduardo Chappa's patches
 mail-client/alpine:onlyalpine - installs only the alpine binary, so it does not collied with pico and/or pine
 mail-client/alpine:passfile - Adds support for caching passwords into a file between sessions
 mail-client/alpine:smime - Enable support for S/MIME
-mail-client/balsa:rubrica - Adds support for rubrica addressbook
 mail-client/balsa:systray - Enable System Tray Icon support
 mail-client/balsa:webdav - Add WebDAV support for CardDAV address book
 mail-client/claws-mail:archive - Enable archiving plugin
@@ -4953,11 +4949,12 @@ media-sound/linuxsampler:lv2 - Add support for Ladspa V2
 media-sound/linuxsampler:sf2 - Add support for SoundFont 2 sound bank files
 media-sound/mangler:espeak - Text to speech engine
 media-sound/mixxx:benchmark - Build and install benchmark binary: mixxx-test --benchmark
-media-sound/mixxx:experimental - Add support for experimental-QML-UI. Available with --new-ui arg
+media-sound/mixxx:experimental - Add experimental QML UI support via the LateNight QML skin (--developer) or the upcoming Mixxx 3.0 UI (--new-ui)
 media-sound/mixxx:keyfinder - Enable musical key detection support via media-libs/libkeyfinder
 media-sound/mixxx:lv2 - Add support for Ladspa V2 via media-libs/lilv
 media-sound/mixxx:midi - Enable MIDI support via media-libs/portmidi
 media-sound/mixxx:modplug - Add libmodplug support
+media-sound/mixxx:pipewire - Enable support for PipeWire audio backend (only via --developer)
 media-sound/mixxx:qtkeychain - Enable Secure credential storage support via dev-libs/qtkeychain
 media-sound/mixxx:rubberband - Enable audio pitch-shifting via media-libs/rubberband
 media-sound/mixxx:shout - Enable broadcasting support via media-libs/libshout
@@ -6942,12 +6939,11 @@ net-p2p/ktorrent:ipfilter - Filter IP addresses through a blocklist
 net-p2p/ktorrent:logviewer - Displays the logging output
 net-p2p/ktorrent:magnetgenerator - Generates magnet URI's
 net-p2p/ktorrent:mediaplayer - Enable dev-qt/qtmultimedia based media player
-net-p2p/ktorrent:rss - Syndication plugin for KTorrent, supporting RSS and Atom feeds
 net-p2p/ktorrent:scanfolder - Scan folders for torrent files and load them
 net-p2p/ktorrent:shutdown - Shutdown when done
 net-p2p/ktorrent:stats - Shows statistics about torrents in several graphs
 net-p2p/ktorrent:upnp - Forward ports using UPnP
-net-p2p/ktorrent:webengine - Embedded search for torrents using dev-qt/qtwebengine
+net-p2p/ktorrent:webengine - RSS and Atom feeds, embedded search for torrents using dev-qt/qtwebengine
 net-p2p/ktorrent:zeroconf - Discover peers on the local network using the Zeroconf protocol
 net-p2p/mldonkey:bittorrent - enable bittorrent support
 net-p2p/mldonkey:fasttrack - enable fasttrack support
@@ -9096,6 +9092,7 @@ x11-libs/libxcb:xkb - Enable the XCB keyboard extension
 x11-libs/libxkbcommon:tools - Build the xkbcli tools
 x11-libs/libxkbcommon:wayland - Build the Wayland utilities
 x11-libs/motif:xcursor - Add support for cursors (x11-libs/libXcursor)
+x11-libs/motif:xrandr - Add support for monitor information (x11-libs/libXrandr)
 x11-libs/motif:xrender - Add support for transparency (x11-libs/libXrender)
 x11-libs/pango:X - Build and install the legacy pangoxft library
 x11-libs/pango:examples - Install source code examples

@@ -27,6 +27,9 @@ SLOT="0"
 IUSE="wayland X"
 
 RDEPEND="
+	app-arch/lz4:=
+	app-arch/zstd:=
+	virtual/zlib:=
 	media-libs/vulkan-loader[wayland?,X?]
 	wayland? ( dev-libs/wayland )
 	X? (
@@ -36,23 +39,20 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}
-	app-arch/lz4:=[static-libs]
-	app-arch/zstd:=[static-libs]
-	virtual/zlib:=[static-libs]
 	X? ( x11-libs/libXrandr )
 "
+PATCHES=(
+	"${FILESDIR}"/1.3.370.0-fix-cmake-4.patch
+	"${FILESDIR}"/1.3.313.0-use-system-vulkan.patch
+	"${FILESDIR}"/1.3.370.0-use-system-lz4.patch
+	"${FILESDIR}"/1.3.370.0-use-system-zlib.patch
+	"${FILESDIR}"/1.3.370.0-use-system-zstd.patch
+)
 if [[ ${PV} != 9999* ]]; then
 	DEPEND+="
 		~dev-util/spirv-headers-${PV}
 		~dev-util/vulkan-headers-${PV}
 	"
-	PATCHES=(
-		"${FILESDIR}"/1.3.313.0-use-system-vulkan.patch
-		"${FILESDIR}"/1.3.370.0-use-system-lz4.patch
-		"${FILESDIR}"/1.3.370.0-use-system-zlib.patch
-		"${FILESDIR}"/1.3.370.0-use-system-zstd.patch
-
-	)
 fi
 
 src_unpack() {

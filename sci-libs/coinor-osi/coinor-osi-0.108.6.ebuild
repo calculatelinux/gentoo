@@ -40,6 +40,13 @@ RDEPEND="${DEPEND}"
 
 S="${WORKDIR}/${MY_PN}-releases-${PV}/${MY_PN}"
 
+PATCHES=(
+	"${FILESDIR}"/${P}-c++17-musl.patch
+	"${FILESDIR}"/${P}-configure.patch
+	"${FILESDIR}"/${P}-nobnd2nd.patch
+	"${FILESDIR}"/${P}-noRegister.patch
+)
+
 src_prepare() {
 	# Needed to make the --with-coin-instdir in src_configure happy.
 	dodir /usr
@@ -55,7 +62,7 @@ src_prepare() {
 src_configure() {
 	local myeconfargs=(
 		--enable-dependency-linking
-		--with-coin-instdir="${ED}"/usr
+		--with-coin-instdir="${EPREFIX}"/usr
 		$(use_with doc dot)
 	)
 

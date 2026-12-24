@@ -20,7 +20,7 @@ SRC_URI="
 
 LICENSE="|| ( AGPL-3 RSAL-2 SSPL-1 ) Boost-1.0 MIT"
 SLOT="0/$(ver_cut 1-2)"
-KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="amd64 ~arm arm64 ~hppa ~loong ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE="jemalloc selinux ssl systemd tcmalloc test zstd"
 RESTRICT="!test? ( test )"
 
@@ -144,6 +144,14 @@ src_test() {
 		# --with-lg-quantum=3 parameter in order to provide additional size
 		# classes which are not 16 byte alligned.
 		--skiptest "Check MEMORY USAGE for embedded key strings with jemalloc"
+
+		# Tests relying on deliberate crashes are unreliable across arches
+		# and in sandbox.
+		--skiptest "/Test module crash when info crashes with.*"
+		--skiptest "/Crash report generated on DEBUG SEGFAULT.*"
+		--skiptest "/Server is able to generate a stack trace.*"
+		--skiptest "/Crash report generated on.*"
+		--skiptest "/Generate stacktrace.*"
 	)
 
 	if has usersandbox ${FEATURES} || ! has userpriv ${FEATURES}; then
