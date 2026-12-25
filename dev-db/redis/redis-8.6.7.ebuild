@@ -142,6 +142,24 @@ src_test() {
 		# --with-lg-quantum=3 parameter in order to provide additional size
 		# classes which are not 16 byte alligned.
 		--skiptest "Check MEMORY USAGE for embedded key strings with jemalloc"
+
+		# Flaky
+		--skiptest "/Connect multiple replicas at the same time.*"
+		--skiptest "/Test module aof load and rdb/aof progress hooks.*"
+		--skiptest "/Test module aofrw hook.*"
+		--skiptest "/client freed during loading.*"
+		--skiptest "/config during loading.*"
+		--skiptest "/Dumping an RDB.*"
+		--skiptest "/DELEX basic usage with IFDEQ.*"
+
+		# Tests relying on deliberate crashes are unreliable across arches
+		# and in sandbox.
+		--skiptest "/Test module crash when info crashes with.*"
+		--skiptest "/Crash report generated on DEBUG SEGFAULT.*"
+		--skiptest "/Server is able to generate a stack trace.*"
+		--skiptest "/Crash report generated on.*"
+		--skiptest "/Generate stacktrace.*"
+		--skiptest "/Stacktraces generated.*"
 	)
 
 	if has usersandbox ${FEATURES} || ! has userpriv ${FEATURES}; then

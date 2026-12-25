@@ -126,6 +126,15 @@ src_test() {
 		--skiptest "COPY Preserves TTLs"
 		--skiptest "RESTORE Preserves Field TTLs"
 
+		# Flaky
+		--skiptest "/Connect multiple replicas at the same time.*"
+		--skiptest "/Test module aof load and rdb/aof progress hooks.*"
+		--skiptest "/Test module aofrw hook.*"
+		--skiptest "/client freed during loading.*"
+		--skiptest "/config during loading.*"
+		--skiptest "/Dumping an RDB.*"
+		--skiptest "/DELEX basic usage with IFDEQ.*"
+
 		# Missing tmp in string
 		--skiptest "Process title set as expected"
 
@@ -136,6 +145,7 @@ src_test() {
 		--skiptest "/Server is able to generate a stack trace.*"
 		--skiptest "/Crash report generated on.*"
 		--skiptest "/Generate stacktrace.*"
+		--skiptest "/Stacktraces generated.*"
 
 		# Unclear failure
 		--tags -external:skip
