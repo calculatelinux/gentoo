@@ -588,6 +588,7 @@ app-emulation/aranym:jit - Build Just-In-Time compiler variant with increased pe
 app-emulation/aranym:lilo - Enable support for directly booting kernels such as Linux
 app-emulation/aranym:osmesa - Allow images to be rendered in memory using the host CPU
 app-emulation/aranym:pmmu - Build full PMMU variant, required for running mainline Linux
+app-emulation/aranym:slirp - Enable user-mode networking support via net-libs/libslirp
 app-emulation/aranym:standard - Build standard (no JIT or PMMU) variant
 app-emulation/bochs:3dnow - Enable support for emulating 3DNow! instructions (incomplete)
 app-emulation/bochs:avx - Enable support for emulating Advanced Vector Extensions (AVX)
@@ -3454,7 +3455,6 @@ gnome-base/gvfs:bluray - Enable playback of Blu-ray filesystems using media-libs
 gnome-base/gvfs:fuse - Enables fuse mount points in $HOME/.gvfs for legacy application access
 gnome-base/gvfs:gcr - Enables keystore handling using app-crypt/gcr
 gnome-base/gvfs:gnome-online-accounts - Enable configuration panel for net-libs/gnome-online-accounts accounts
-gnome-base/gvfs:google - Enables support for accessing Google accounts via dev-libs/libgdata
 gnome-base/gvfs:http - Enable the HTTP/DAV backend using net-libs/libsoup
 gnome-base/gvfs:nfs - Enable NFS client support via net-fs/libnfs
 gnome-base/gvfs:onedrive - Enable Onedrive backend via net-libs/msgraph
@@ -5479,6 +5479,7 @@ media-video/qmplay2:libass - Build with SSA/ASS subtitles rendering support
 media-video/qmplay2:libopenmpt - Build with OpenMPT support
 media-video/qmplay2:notifications - Build additional notifications module
 media-video/qmplay2:pipewire - Build with PipeWire support
+media-video/qmplay2:rubberband - Build with Rubber Band for audio time-stretching and pitch-scaling via media-libs/rubberband
 media-video/qmplay2:videofilters - Build with VideoFilters module
 media-video/qmplay2:visualizations - Build with Visualizations module
 media-video/rav1e:capi - Build the C-API library and header file
@@ -6260,6 +6261,8 @@ net-libs/libproxy:duktape - Use dev-lang/duktape for PAC parsing
 net-libs/libproxy:gnome - Enable support for reading proxy settings from GNOME
 net-libs/libqmi:mbim - Support QMI over Mobile Broadband Interface Model (MBIM)
 net-libs/libqmi:qrtr - Support QMI over IPC Router bus (QRTR)
+net-libs/librecast:lcrq - Enable network coding with dev-libs/lcrq
+net-libs/librecast:sodium - Enable encryption with dev-libs/libsodium
 net-libs/librist:tools - Build and install command line utilities
 net-libs/libsoup:gssapi - Enable GSSAPI support
 net-libs/libsoup:samba - Use net-fs/samba for NTLM Single Sign-On
@@ -7193,6 +7196,7 @@ net-wireless/dump1090:bladerf - Build with Nuand BladeRF support
 net-wireless/dump1090:hackrf - Build with Great Scott Gadgets HackRF support
 net-wireless/dump1090:minimal - Exclude all HTML/webserver extras for a tiny build, e.g. to export data only
 net-wireless/dump1090:rtlsdr - Build with Realtek RTL2832U (rtlsdr) support
+net-wireless/dump1090:soapy - Build with SoapySDR support
 net-wireless/gnome-bluetooth:sendto - Build the bluetooth-sendto application to send files to various locations/devices
 net-wireless/gnuradio:analog - enable analog signal processing blocks
 net-wireless/gnuradio:audio - enable blocks to connect to audio sources (mic-in) and sinks (speaker-out) ports on a computer

@@ -1,0 +1,99 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit autotools multibuild toolchain-funcs xdg
+
+DESCRIPTION="Atari Running on Any Machine, VM running Atari ST/TT/Falcon OS and TOS/GEM apps"
+HOMEPAGE="https://aranym.github.io"
+SRC_URI="https://github.com/${PN}/${PN}/releases/download/${PN^^}_${PV//./_}/${PN}_${PV}.orig.tar.gz"
+LICENSE="GPL-2"
+SLOT="0"
+KEYWORDS="~amd64 ~x86"
+IUSE="+clipboard +jit jpeg lilo opengl pmmu slirp +standard usb"
+REQUIRED_USE="|| ( jit pmmu standard ) lilo? ( pmmu )"
+
+RDEPEND="
+	dev-libs/gmp:0=
+	media-libs/libsdl2[video]
+	virtual/zlib:=
+	clipboard? (
+		media-libs/libsdl2[X]
+		x11-libs/libX11
+	)
+	jpeg? ( media-libs/libjpeg-turbo:= )
+	kernel_linux? ( virtual/libudev )
+	opengl? ( virtual/opengl[X] )
+	pmmu? ( dev-libs/mpfr:0= )
+	slirp? ( net-libs/libslirp )
+	usb? ( virtual/libusb:1 )
+"
+
+DEPEND="${RDEPEND}"
+BDEPEND="virtual/pkgconfig"
+
+PATCHES=(
+	"${FILESDIR}"/${PN}-2.3.0-conditional-installs.patch
+)
+
+ECONF_SOURCE="${S}"
+DOCS=()
+
+src_prepare() {
+	default
+	eautoreconf
+}
+
+src_configure() {
+	tc-export_build_env
+	export CC_FOR_BUILD=$(tc-getBUILD_CC) CXX_FOR_BUILD=$(tc-getBUILD_CXX)
+
+	# standard must come last otherwise the aranym executable gets
+	# overwritten by the others.
+	MULTIBUILD_VARIANTS=(
+		$(usev jit)
+		$(usev pmmu)
+		$(usev standard)
+	)
+
+	multibuild_foreach_variant run_in_build_dir multibuild_src_configure
+}
+
+multibuild_src_configure() {
+	# jit-fpu doesn't work on some platforms. FPUs were optional in
+	# Ataris anyway so just disable.
+	local myconf=(
+		$(use_enable opengl)
+		$(use_enable usb usbhost)
+		$(use_enable opengl nfosmesa)
+		$(use_enable jpeg nfjpeg)
+		$(use_enable clipboard nfclipbrd)
+		--disable-jit-fpu
+		$(use_enable slirp)
+	)
+
+	if [[ ${MULTIBUILD_VARIANT} == jit ]]; then
+		myconf+=( --enable-jit-compiler )
+	else
+		myconf+=( --disable-jit-compiler )
+	fi
+
+	if [[ ${MULTIBUILD_VARIANT} == pmmu ]]; then
+		myconf+=( --enable-fullmmu $(use_enable lilo) )
+	else
+		myconf+=( --disable-fullmmu --disable-lilo )
+	fi
+
+	# Force use of SDL2 over SDL1.
+	ac_cv_path_SDL_CONFIG=no econf "${myconf[@]}"
+}
+
+src_compile() {
+	multibuild_foreach_variant run_in_build_dir default
+}
+
+src_install() {
+	multibuild_foreach_variant run_in_build_dir default
+	rm "${ED}"/usr/share/doc/${PF}/COPYING || die
+}

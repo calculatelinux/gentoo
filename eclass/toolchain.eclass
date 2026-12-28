@@ -1015,8 +1015,7 @@ toolchain_setup_ada() {
 		fi
 	fi
 
-	# OK, even gnat-gpl didn't work. Give up for now.
-	# TODO: Source a newer, or build our own, bootstrap tarball (bug #940472).
+	# OK, even gnat-gpl didn't work. Give up.
 	if [[ -z ${ada_bootstrap} ]] ; then
 		eerror "Couldn't find a suitable GNAT compiler for Ada!"
 		eerror "Please try installing dev-lang/ada-bootstrap or failing that, dev-lang/gnat-gpl."
@@ -1120,6 +1119,17 @@ toolchain_setup_ada() {
 	# Only make the wrappers for native builds. For cross, we can't
 	# do it as CBUILD vs CHOST will get mixed up then.
 	! tc-is-cross-compiler && _toolchain_make_gnat_wrappers
+
+	# with CC=clang the Ada sources reach clang's C frontend and the build
+	# fails immediately:
+	#     clang: error: unknown argument: '-gnatpg'
+	#     clang: error: unknown argument: '-gnatwns'
+	#     make[3]: *** [.../Make-lang.in:144: ada/libgnat/a-charac.o] Error 1
+	# So force gcc instead
+	if tc-is-clang ; then
+		export CC=${CHOST}-gcc
+		export CXX=${CHOST}-g++
+	fi
 
 	export CC="$(tc-getCC) -specs=${T}/ada.spec"
 	export CXX="$(tc-getCXX) -specs=${T}/ada.spec"
@@ -1348,6 +1358,14 @@ toolchain_src_configure() {
 			#   we can change this to yes,extra.
 			confgcc+=( --enable-checking="${GCC_CHECKS_LIST:-$(usex debug yes,extra,rtl release)}" )
 		fi
+
+		# -fchecking=1 vs -fno-checking exposes debug info (at least) differences
+		# depending on flags like -march=native or LTO, bug #983411 (PR126526).
+		#
+		# Use -fchecking=1 instead of -fno-checking for both stage2+stage 3
+		# to workaround this.
+		sed -i -e '/^STAGE2_.*FLAGS/s:-fno-checking:-fchecking=1:' \
+			Makefile.in || die
 	fi
 
 	# Branding

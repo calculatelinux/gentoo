@@ -6,11 +6,11 @@ EAPI=8
 inherit gnome.org pkagent-autostart
 
 DESCRIPTION="D-Bus session bus service that is used to bring up authentication dialogs"
-HOMEPAGE="https://gitlab.freedesktop.org/polkit/polkit/"
+HOMEPAGE="https://gitlab.gnome.org/Archive/policykit-gnome"
 
 LICENSE="LGPL-2"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ~ppc ppc64 ~riscv ~sparc x86"
 IUSE=""
 
 DEPEND=">=dev-libs/glib-2.30

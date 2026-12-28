@@ -6,7 +6,7 @@ EAPI=8
 SUBSLOT="18"
 JAVA_PKG_OPT_USE="jdbc"
 
-inherit systemd flag-o-matic prefix toolchain-funcs \
+inherit edo systemd flag-o-matic prefix toolchain-funcs \
 	multiprocessing java-pkg-opt-2 cmake pam
 
 DESCRIPTION="An enhanced, drop-in replacement for MySQL"
@@ -516,6 +516,33 @@ src_test() {
 		return 0
 	fi
 
+	# Try to increase file limits to increase test coverage
+	local ulimit_n
+	for ulimit_n in {16500,4162,3000}; do
+		ulimit -n ${ulimit_n} 1>/dev/null 2>&1 && break
+	done
+
+	case ${ulimit_n} in
+		16500)
+			# Upper limit comes from parts.partition_* tests
+			einfo "Will run test suite with open file limit set to 16500 (best test coverage)."
+			;;
+		4162)
+			# Medium limit comes from
+			# '[Warning] Buffered warning: Could not increase number of max_open_files to more than 3000 (request: 4162)'
+			einfo "Will run test suite with open file limit set to 4162 (medium test coverage)."
+			;;
+		3000)
+			einfo "Will run test suite with open file limit set to 3000 (minimum test coverage)."
+			;;
+		*)
+			ewarn "For minimum test coverage, please raise open file limit to 3000 (ulimit -n 3000) before calling the package manager."
+			;;
+	esac
+
+	# Documentation for mariadb-test-run/mysql-test-run (MTR_* variables and so on)
+	# https://mariadb.com/docs/server/clients-and-utilities/testing-tools/mariadb-test/mariadb-test-run-pl-options
+
 	# Ensure that parallel runs don't die
 	export MTR_BUILD_THREAD="$((${RANDOM} % 100))"
 
@@ -538,27 +565,12 @@ src_test() {
 		einfo "MTR_PARALLEL is set to '${MTR_PARALLEL}'"
 	fi
 
-	# Try to increase file limits to increase test coverage
-	if ! ulimit -n 16500 1>/dev/null 2>&1 ; then
-		# Upper limit comes from parts.partition_* tests
-		ewarn "For maximum test coverage please raise open file limit to 16500 (ulimit -n 16500) before calling the package manager."
-
-		if ! ulimit -n 4162 1>/dev/null 2>&1 ; then
-			# Medium limit comes from '[Warning] Buffered warning: Could not
-			# increase number of max_open_files to more than 3000 (request: 4162)'
-			ewarn "For medium test coverage please raise open file limit to 4162 (ulimit -n 4162) before calling the package manager."
-
-			if ! ulimit -n 3000 1>/dev/null 2>&1 ; then
-				ewarn "For minimum test coverage please raise open file limit to 3000 (ulimit -n 3000) before calling the package manager."
-			else
-				einfo "Will run test suite with open file limit set to 3000 (minimum test coverage)."
-			fi
-		else
-			einfo "Will run test suite with open file limit set to 4162 (medium test coverage)."
-		fi
-	else
-		einfo "Will run test suite with open file limit set to 16500 (best test coverage)."
-	fi
+	# Include config for tests, this is for scenarios where mariadb wasn't installed previously or if the
+	# configuration was from an older version.
+	sed \
+		-e "s/@GENTOO_PORTAGE_EPREFIX@/${EPREFIX}/" \
+		-e "s/@DATADIR@/${MY_DATADIR}/" \
+		"${FILESDIR}"/my.cnf.distro-server > "${T}"/my.cnf || die
 
 	# create directories because mysqladmin might run out of order
 	mkdir -p "${T}"/var-tests{,/log} || die
@@ -586,6 +598,22 @@ src_test() {
 		# This issue will be fixed in next release
 		# see also https://github.com/MariaDB/server/pull/4429
 		"main.func_regexp_pcre;MDEV-38046;Fails with PCRE2 10.47"
+
+		# uses /etc/mysql (which may have a my.cnf referencing
+		# non-existent mysql.d instead of mariadb.d) despite --defaults-file
+		"main.long_unique;0;Uses system config"
+		"main.multi_update;0;Uses system config"
+		"main.myisam-system;0;Uses system config"
+		"main.myisam;0;Uses system config"
+		"main.myisampack;0;Uses system config"
+		"main.mysql_tzinfo_to_sql_symlink;0;Uses system config"
+		"main.mysqld--defaults-file;0;Uses system config"
+		"main.mysqldump;0;Uses system config"
+		"maria.maria-autozerofill;0;Uses system config"
+		"maria.maria-page-checksum;0;Uses system config"
+		"maria.maria;0;Uses system config"
+		"unit.ma_test_loghandler_readonly;0;Uses system config"
+		"vcol.vcol_keys_myisam;0;Uses system config"
 	)
 
 	use latin1 || disabled_tests+=(
@@ -610,8 +638,31 @@ src_test() {
 
 	# run mysql-test tests
 	pushd "${TESTDIR}" &>/dev/null || die
-	perl mysql-test-run.pl --force --vardir="${T}/var-tests" --reorder --skip-test-list="${T}/disabled.def"
+
+	# Enable force restart to ensure success when tests don't cleanup sufficiently.
+	# Anything touching gtid_executed is negatively affected if you have unlucky ordering
+	# mariabackup doesn't use --defaults-file and uses the system config.
+	nonfatal edo perl mysql-test-run.pl \
+		--force --force-restart \
+		--vardir="${VARDIR}" --tmpdir="${T}/tmp-tests" \
+		--defaults-file="${T}/my.cnf" \
+		--skip-test=tokudb --skip-test-list="${T}/disabled.def" \
+		--skip-test=".*mariabackup.*" \
+		--max-test-fail=0 --max-save-core=1 --max-save-datadir=1 \
+		--retry=3 --retry-failure=2
 	retstatus_tests=$?
+	if [[ ${retstatus_tests} -ne 0 ]]; then
+		eerror "Tests failed. When you file a bug, please attach the following items:"
+		eerror "The file that is created with this command:"
+		eerror "\t'find ${T}/var-tests -name '*.log' | tar -caf mysql-test-logs.tar.xz --files-from -'"
+	fi
+
+	if [[ "${VARDIR}" != "${T}/var-tests" ]]; then
+		# Move vardir to tempdir.
+		mv "${VARDIR}" "${T}/var-tests"
+		# Clean up mysql temporary directory
+		rm -rf "${VARDIR}" 2>/dev/null
+	fi
 
 	popd &>/dev/null || die
 
